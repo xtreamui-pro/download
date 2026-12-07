@@ -1,4 +1,4 @@
-# Xtream UI Pro — Installation guide (Ubuntu 22.04 / 24.04)
+# Xtream UI Pro — Installation guide (Ubuntu 22.04 / 24.04 / 26.04)
 
 This guide is published at <https://download.xtream-ui.pro> and ships inside every
 release package as `README.md`. It explains how to install, upgrade and remove
