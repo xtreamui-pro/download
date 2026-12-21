@@ -320,6 +320,16 @@ xtream-serve sign "Film (2024)"                        # a signed /watch link fo
 
 Backups: the worker writes a verified `pg_dump` into `/var/lib/xtream/backups` every 24 hours (`DB_BACKUP_*` in the env file; `DB_BACKUP_ENCRYPTION_KEY` encrypts them, Settings → Backup copies them off-site to S3-compatible storage). By hand: `sudo -u postgres pg_dump -Fc xtreamprodb > xtream-$(date +%F).dump`, plus a tar of `/var/lib/xtream/media` and `/etc/xtream`.
 
+### Channel sources on a private network
+
+A media server refuses live channel sources on private addresses (`192.168.x.x`, `10.x.x.x`, …) until you allow them. For a modulator or an encoder on your own network, open Dashboard → Settings → **Private sources** as an administrator:
+
+- the tab lists the network addresses of the main server and of every node. Tick one, and that server may read live channel sources inside its subnet;
+- for a device on another network, type its IP address or a range (at most `/16` for IPv4 and `/48` for IPv6);
+- the change reaches every media server within about 30 seconds, without a restart. A node must run v1.7 or later to report its addresses and to receive its list.
+
+Loopback, link-local (cloud metadata included) and multicast addresses, and the servers' own addresses, always stay blocked. The list covers live channels only: films, provider and EPG downloads and webhooks keep their own rules.
+
 ---
 
 ## 7. Upgrading with `upgrade.sh`
@@ -343,13 +353,13 @@ An edge node has no `xtream-upgrade` and no key to check: run `sudo ./upgrade.sh
 
 ### The signature of a release
 
-Every release carries `SHA256SUMS.sig`, a signature of its checksum file made with the publisher's build key. `install.sh` saves the matching public key in `/etc/xtream/build-pubkey`. With `--tag` or `--file`, the upgrade checks the signature against that key, with `openssl` 3.0 or later (Ubuntu 22.04 and 24.04 have it), **before** the package is extracted, on a private copy of the package. You see "SHA256SUMS is authentic" when it verifies.
+Every release carries `SHA256SUMS.sig`, a signature of its checksum file made with the publisher's build key. `install.sh` saves the matching public key in `/etc/xtream/build-pubkey`. With `--tag` or `--file`, the upgrade checks the signature against that key, with `openssl` 3.0 or later (Ubuntu 22.04, 24.04 and 26.04 have it), **before** the package is extracted, on a private copy of the package. You see "SHA256SUMS is authentic" when it verifies.
 
 | What the upgrade finds | What it does |
 | --- | --- |
 | A signature that is present and wrong | Refuses, changes nothing, whatever the options. Download the package again from <https://download.xtream-ui.pro> and run `sudo xtream-upgrade --tag <version>` |
-| No `SHA256SUMS.sig`, a key this install does not know, or no `openssl` 3.0 | Warns and goes on in this release; a later release refuses unless you add `--ignore-signature` |
-| No key saved yet in `/etc/xtream/build-pubkey` (an older install) | Warns and goes on; `install.sh` saves the key of this release for the next upgrade |
+| No `SHA256SUMS.sig`, a key this install does not know, or no `openssl` 3.0 | Refuses, changes nothing, unless you add `--ignore-signature`. The `xtream-upgrade` of a server that still runs v1.6 only warns: the installed version decides, not the new one |
+| A signature, but no key saved yet in `/etc/xtream/build-pubkey` (an older install) | Warns and goes on; `install.sh` saves the key of this release for the next upgrade |
 | A key file that others can write, or that is not a regular file owned by root ("pin not trusted") | Refuses, changes nothing. Find out who changed `/etc/xtream/build-pubkey`, or run `install.sh` again to write it |
 
 ### The database dump before an upgrade

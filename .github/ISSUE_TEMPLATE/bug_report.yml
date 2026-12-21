@@ -37,6 +37,7 @@ body:
       label: Operating system
       description: "`lsb_release -ds`"
       options:
+        - Ubuntu 26.04
         - Ubuntu 24.04
         - Ubuntu 22.04
         - Debian
