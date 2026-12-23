@@ -97,7 +97,15 @@ sudo certbot --nginx -d dash.example.com -d api.example.com -d media.example.com
 sudo ./install.sh --with-nginx --dashboard-domain dash.example.com --api-domain api.example.com --media-domain media.example.com
 ```
 
-A name behind Cloudflare (or any CDN that terminates TLS) is detected and `TRUSTED_PROXIES=private,cloudflare` is set so the API and the media server see the viewer's real address.
+A new install writes `TRUSTED_PROXIES=127.0.0.1,::1`: only the reverse proxy on this machine (the nginx above) may name the viewer in `X-Forwarded-For`, and it must connect to `127.0.0.1`. When viewers come through a proxy or load balancer on **another machine, or in a container**, name its address, otherwise all its viewers share that one address: repeated wrong passwords of one can then block all of them, and `--with-fail2ban` can ban the proxy itself.
+
+```sh
+sudo ./install.sh --trusted-proxies 10.0.0.5      # 127.0.0.1 and ::1 are always kept in the list
+```
+
+A name behind Cloudflare is detected and `cloudflare` is added to that default, so the API and the media server see the viewer's real address. Any other list is never edited: the installer only says when `cloudflare` is missing.
+
+Servers installed before this default keep their value. An empty `TRUSTED_PROXIES` believes every private address, so a device on your local network can pass for another viewer; upgrades print a notice and change nothing. To close it, set `TRUSTED_PROXIES=127.0.0.1,::1` (plus the address of each proxy elsewhere) in `/etc/xtream/xtream.env`, do the same for `SERVE_TRUSTED_PROXIES` if the file has it, and restart the `xtream-*` services.
 
 ### A3. Edge nodes on other machines later
 
@@ -219,6 +227,7 @@ The agent exits with code 3 and systemd does **not** restart it (`RestartPrevent
 | `--playback-base-url URL` | `http://<media-domain>` or `http://<ip>:8080` | URL viewers use for the origin media server, written to the env file |
 | `--cluster-api-url URL` | `http://<api-domain>` or `http://<ip>:8082` | URL nodes use for `cmd/api`, written to the env file |
 | `--node-whitelist LIST` | `127.0.0.1/32` | Comma-separated IPs / CIDRs of legacy nodes allowed on the origin's `/api/sync/*` |
+| `--trusted-proxies LIST` | `127.0.0.1,::1` on a new install | Comma-separated IPs / CIDRs (or `private`, `cloudflare`) of reverse proxies on other machines whose `X-Forwarded-For` names the viewer; `127.0.0.1` and `::1` are always added. On an existing install it replaces the list, so repeat `cloudflare` when the server is behind it; without the option the list is kept. On a node it sets `SERVE_TRUSTED_PROXIES`, which the dashboard's SSH jobs rewrite from the main server's list |
 | `--with-recording` | off | Enable the `xtream-recording` unit (port 8084) |
 | `--with-ufw` | off | Install ufw and open the sshd port(s) in use (read from `sshd -T`, default 22) plus 80/443 (with nginx) or 8080–8083 (without); a node opens 8080 |
 | `--with-fail2ban` | off | Install fail2ban with exactly two jails (`/etc/fail2ban/jail.d/xtream.local`): `sshd` (5 failures / 10 minutes) and `xtream-dashboard` (20 `401` answers from the dashboard in 10 minutes); 1-hour ban. A node gets the `sshd` jail only. `cmd/api` is never blocked |
@@ -425,7 +434,7 @@ After a reset **every dashboard password is gone**. The seed creates one `admin`
 | The playback link from Lines → "Play link" returns 404 on the dashboard host | `get.php` is served by `api` (port 8082), not by the dashboard | set `API_PUBLIC_URL` to the API's public URL (the installer does this with `--api-domain`) and restart `xtream-dashboard` |
 | `player_api.php` answers `Username or password is invalid` | the account is a panel **user**, not a **line** | create a line (Lines → Add Line) and take the play link from that row |
 | `GeoIP … unavailable` in the API log | no `.mmdb` file yet | normal; the worker downloads one, or copy the files into `/var/lib/xtream/geoip` |
-| The dashboard logs the proxy's address instead of the client's | nginx on another machine | put the proxy's address into `TRUSTED_PROXIES` in the env file |
+| The dashboard logs the proxy's address instead of the client's | nginx on another machine or in a container (the API and dashboard log `proxy headers ignored` with its address) | add the proxy's address to `TRUSTED_PROXIES` in the env file, keep `127.0.0.1,::1` in it, and restart the services |
 | `upgrade.sh` stops with `… holds sample, empty or too short secrets` | the env file still carries sample values from an old install | generate new values (section 9) and re-run |
 
 ## 11. Reporting a bug
