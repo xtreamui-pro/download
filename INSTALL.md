@@ -37,7 +37,7 @@ The current version and its packages are listed at <https://download.xtream-ui.p
 every version is kept at <https://github.com/xtreamui-pro/download/releases>.
 
 ```sh
-TAG=v1.3.0; ARCH=amd64        # TAG = the version to install; ARCH=arm64 on an ARM machine (uname -m: x86_64 → amd64, aarch64 → arm64)
+TAG=v1.7.0; ARCH=amd64        # TAG = the version to install, as the website shows it; ARCH=arm64 on an ARM machine (uname -m: x86_64 → amd64, aarch64 → arm64)
 curl -fLO https://github.com/xtreamui-pro/download/releases/download/$TAG/xtreampro-$TAG-linux-$ARCH.tar.gz
 curl -fLO https://github.com/xtreamui-pro/download/releases/download/$TAG/SHA256SUMS
 ```
@@ -124,7 +124,7 @@ To add one after the install, edit the `node_whitelist` array in `/etc/xtream/se
 sudo ./install.sh --with-recording
 ```
 
-The `xtream-recording` unit listens on port 8084; on its first start it prints its web account and API token to the journal: `journalctl -u xtream-recording | grep Generated`.
+The `xtream-recording` unit listens on `127.0.0.1:8084`, reachable from this machine only. Add `--recording-public` to let it listen on every interface; with `--with-ufw` that also opens port 8084. On its first start it prints its web account and API token to the journal: `journalctl -u xtream-recording | grep Generated`.
 
 ### After the install (required)
 
@@ -203,14 +203,14 @@ Check: `journalctl -u xtream-cluster-agent -f` must show `config applied`, and D
 Leave `--enroll-code` out: the script installs, enables the units but does not start the agent, and prints the enrol command. When you have a code:
 
 ```sh
-sudo -u xtream /opt/xtream/bin/cluster enroll --state /etc/xtream/cluster.json \
+sudo -u xtream /opt/xtream/bin/cluster enroll --state /var/lib/xtream/cluster/cluster.json \
   --main https://api.example.com --code XCE-… --public-url https://edge1.example.com
 sudo systemctl start xtream-cluster-agent
 ```
 
 ### When a node is revoked from the dashboard
 
-The agent exits with code 3 and systemd does **not** restart it (`RestartPreventExitStatus=3`). To join again: create a new code, delete `/etc/xtream/cluster.json`, run the enrol command of B3 (or Dashboard → Install Load Balancer → **Enroll again**).
+The agent exits with code 3 and systemd does **not** restart it (`RestartPreventExitStatus=3`). To join again: create a new code, delete `/var/lib/xtream/cluster/cluster.json`, run the enrol command of B3 (or Dashboard → Install Load Balancer → **Enroll again**).
 
 ---
 
@@ -226,14 +226,17 @@ The agent exits with code 3 and systemd does **not** restart it (`RestartPrevent
 | `--dashboard-domain HOST`, `--api-domain HOST`, `--media-domain HOST` | empty | One name per service (with `--with-nginx`; any subset) |
 | `--playback-base-url URL` | `http://<media-domain>` or `http://<ip>:8080` | URL viewers use for the origin media server, written to the env file |
 | `--cluster-api-url URL` | `http://<api-domain>` or `http://<ip>:8082` | URL nodes use for `cmd/api`, written to the env file |
+| `--public-ip ADDR` | detected | Public IPv4 address of this machine, used in the default `http://<ip>:…` URLs and for the main server entry. Detection asks `https://ifconfig.me`, then takes the first local address |
 | `--node-whitelist LIST` | `127.0.0.1/32` | Comma-separated IPs / CIDRs of legacy nodes allowed on the origin's `/api/sync/*` |
 | `--trusted-proxies LIST` | `127.0.0.1,::1` on a new install | Comma-separated IPs / CIDRs (or `private`, `cloudflare`) of reverse proxies on other machines whose `X-Forwarded-For` names the viewer; `127.0.0.1` and `::1` are always added. On an existing install it replaces the list, so repeat `cloudflare` when the server is behind it; without the option the list is kept. On a node it sets `SERVE_TRUSTED_PROXIES`, which the dashboard's SSH jobs rewrite from the main server's list |
-| `--with-recording` | off | Enable the `xtream-recording` unit (port 8084) |
+| `--with-recording` | off | Enable the `xtream-recording` unit (port 8084, on `127.0.0.1` only) |
+| `--recording-public` | off | Let the recorder listen on every interface; with `--with-ufw`, open port 8084 |
 | `--with-ufw` | off | Install ufw and open the sshd port(s) in use (read from `sshd -T`, default 22) plus 80/443 (with nginx) or 8080–8083 (without); a node opens 8080 |
 | `--with-fail2ban` | off | Install fail2ban with exactly two jails (`/etc/fail2ban/jail.d/xtream.local`): `sshd` (5 failures in 10 minutes, 30-day ban) and `xtream-dashboard` (20 `401` answers from the dashboard in 10 minutes, 1-hour ban). To lift an SSH ban early, run `sudo fail2ban-client set sshd unbanip ADDRESS` from another address or the provider's console. A node gets the `sshd` jail only. `cmd/api` is never blocked |
 | `--license-key FILE\|KEY` | none | **Main server**: licence key (an `XUP1.…` key or a file holding one); checked with the new build, then written to `/etc/xtream/license.key`. Without it the panel is the free tier (50 lines, 0 nodes); add a key later in Settings → License. A node refuses it |
 | `--ignore-license` | off | Install although this build refuses the checked key (maintenance over, bad signature); the panel runs as the free tier |
 | `--skip-seed` | seed runs | Do not run `seed` (binary upgrade without touching the schema) |
+| `--with-demo` | off | Also create the public showcase accounts, the demo line and the sample catalogue. The showcase passwords and API keys are public: never use it on a public server |
 | `--no-tuning` | tuning on | Skip `sysctl.d/90-xtream.conf`, `limits.d/90-xtream.conf` and the PostgreSQL / Redis tuning |
 | `--pg-version N` | `18` | PostgreSQL major version installed from apt.postgresql.org |
 | `--main-url URL` | — | **Node**: origin media server to cache-fill from (required) |
@@ -241,6 +244,7 @@ The agent exits with code 3 and systemd does **not** restart it (`RestartPrevent
 | `--public-url URL` | — | **Node**: URL viewers use to reach this node (required to enrol) |
 | `--enroll-code CODE` | — | **Node**: one-time code from Dashboard → Cluster Nodes; without it, enrol later |
 | `--enroll-code-file FILE` | — | **Node**: read the code from FILE and delete the file (keeps the code out of the process list) |
+| `--pin sha256/BASE64` | none | **Node**: public-key pin of a certificate in the `--api-url` chain (repeatable); the node enrols, and stays connected, only over a chain that holds one |
 | `--allow-insecure` | off | **Node**: enrol although `--api-url` is plain `http://` (test stacks, private networks) |
 | `-h`, `--help` | | Print the usage |
 
@@ -254,6 +258,7 @@ The agent exits with code 3 and systemd does **not** restart it (`RestartPrevent
 | `--file PKG` | Use a downloaded `.tar.gz` (verified when `SHA256SUMS` sits next to it; a `SHA256SUMS.sig` next to that is checked too) |
 | `--dir DIR` | Use an already extracted package folder (default: the folder `upgrade.sh` runs from). Nothing is verified: the package's own script runs |
 | `--seed` | Also run `seed` (schema migration + missing defaults; existing accounts are never changed). Default: binaries only |
+| `--with-demo` | With `--seed`, on a showcase panel only: keep the public showcase data up to date. Never on a public server |
 | `--ignore-license` | Upgrade although there is no key, or the new build refuses it: the new build runs as the free tier. Never installs a modified package |
 | `--ignore-signature` | Go on when the signature of the release is missing or cannot be checked. Never overrides a signature that is present and wrong. Not implied by `--yes` or `--ignore-license` |
 | `--no-tuning` | Pass `--no-tuning` to `install.sh` |
@@ -280,8 +285,10 @@ The agent exits with code 3 and systemd does **not** restart it (`RestartPrevent
 | (none) | Detects the mode: `/etc/xtream/xtream.env` → systemd install; a running `xtream-dashboard` / `xtream-api` container → docker; else development |
 | `--mode install\|docker\|dev` | Force the mode |
 | `--yes` | Skip the confirmation (typing the database name) |
+| `--backup` | Take a `pg_dump` before the reset (already the default except in `dev` mode) |
 | `--no-backup` | Skip the `pg_dump` taken before the reset |
 | `--keep-redis` | Keep Redis database 0 instead of flushing it |
+| `--with-demo` | The seed also creates the public showcase accounts and the demo line |
 
 ---
 
@@ -297,8 +304,8 @@ The agent exits with code 3 and systemd does **not** restart it (`RestartPrevent
 | `/etc/xtream/serve.json` | `serve` configuration (main or node) |
 | `/etc/xtream/build-pubkey` | the publisher's build public key, root-owned, readable by everyone; `upgrade.sh` checks the signature of a release against it |
 | `/usr/local/sbin/xtream-upgrade` | main server: root-owned copy of `upgrade.sh`, the command you upgrade with (section 7) |
-| `/etc/xtream/cluster.json`, `node_runtime.json` | node: identity and runtime written by the agent |
-| `/var/lib/xtream/media/` | VOD library, `enigma2/` (screenshots), `archive/` (live catch-up) |
+| `/var/lib/xtream/cluster/` | node: `cluster.json` (identity) and `node_runtime.json`, written by the agent |
+| `/var/lib/xtream/media/` | the media folder (`VOD_MEDIA_ROOT`): `vod/` (films and episodes, section 6), `enigma2/` (screenshots), `archive/` (live catch-up) |
 | `/var/lib/xtream/geoip/` | `.mmdb` files |
 | `/var/lib/xtream/backups/` | database dumps of the worker schedule, mode 700; the pre-upgrade dumps are in its root-only `preupgrade/` subfolder (the newest 3 are kept) |
 | `/var/lib/xtream/recording/` | recorder `config.json` and recordings |
@@ -329,6 +336,39 @@ xtream-serve sign "Film (2024)"                        # a signed /watch link fo
 
 Backups: the worker writes a verified `pg_dump` into `/var/lib/xtream/backups` every 24 hours (`DB_BACKUP_*` in the env file; `DB_BACKUP_ENCRYPTION_KEY` encrypts them, Settings → Backup copies them off-site to S3-compatible storage). By hand: `sudo -u postgres pg_dump -Fc xtreamprodb > xtream-$(date +%F).dump`, plus a tar of `/var/lib/xtream/media` and `/etc/xtream`.
 
+### Films and episodes
+
+A film or an episode plays from a file on the main server or from a web address. The `xtream-worker` service prepares it, with the `ffmpeg` and `ffprobe` that `install.sh` installs, and puts the result in the media folder (`VOD_MEDIA_ROOT`, default `/var/lib/xtream/media`).
+
+**Add files that are on the server.** The services run as the `xtream` user, which must be able to read your folders, and they cannot see `/home` or `/root`. Keep your library outside the media folder. Then add films one by one, or let the **Watch Folders** page scan a folder.
+
+- With **Create symlink** ticked (the default on a new film or episode), the file is linked: nothing is copied, and it keeps its format, subtitles and audio. MP4, M4V, MOV, MKV, TS, AVI, FLV and MPG are played this way.
+- A WebM, WMV or Ogg file cannot be linked and shows an error. Untick **Create symlink** and choose a transcode profile that re-encodes.
+- With **Create symlink** unticked, the file is copied, or converted by the transcode profile. Web addresses are downloaded, or played directly when **Direct source** is on.
+- Your own files are never changed or deleted.
+
+**Choose how a linked file is delivered** in Dashboard → Settings → **VOD delivery**, field **New Films and Episodes**. A watch folder can follow this (**Use default**) or choose for itself.
+
+- **Original file** (default): the file plays as it is. Some browsers, iPhones and TVs cannot play MKV, AVI, FLV or MPG.
+- **Optimized MP4**: the item plays from the original at once, and the worker converts it to MP4 (H.264 + AAC) in the background. Viewers move to the MP4 when it is complete, and their links stay the same. A file that is already H.264 and AAC in MP4 is used as it is.
+
+The choice applies to files added from then on. What is already in the library stays as it is.
+
+**Plan for time, CPU and disk.** Converting a two-hour film can take hours, and the MP4 needs space beside the original. By default one file is converted at a time, on a quarter of the processor cores and at low priority. No conversion starts while the media disk has less than 10 % free, and a running one stops when half of that is left. A conversion that cannot end within `VOD_INGEST_TIMEOUT_MINUTES` (default 360) fails; the original keeps playing. Copies and downloads keep 1 GB or 5 % of the disk free, whichever is more.
+
+The same tab sets the encoder, quality, **Max Resolution**, **Parallel Conversions**, **CPU Usage**, **Minimum Free Disk (%)** and **Schedule**, and has a button to pause conversions. What you save there wins over the environment file:
+
+- `VOD_HW_ENCODER` counts only while **Encoder** is **As set on this server**;
+- `VOD_INGEST_PARALLEL` (default 2) limits downloads and copies only, never conversions.
+
+When a conversion fails, the original keeps playing, and the film or episode form shows the reason and a **Retry** button.
+
+**What is in the media folder.** New items are written as `vod/movies/<id>.<code>.<ext>` and `vod/episodes/<id>.<code>.<ext>` (a link, a copy or the converted MP4, with its `.srt` subtitle files). Do not rename or add files in `vod/`. To give an item your own subtitle, save it in the media folder as `movies/<id>_0.srt` or `episodes/id/<id>_0.srt`.
+
+**The worker cleans up after itself.** About a day after an item is deleted or its file is replaced, the worker removes the files the panel made for it. This includes an older copy named by the item's id, such as `movies/12.mp4`: do not keep a file of your own under such a name. It removes nothing when the database has no film and no episode, when more than half of the files in `vod/` belong to items the database does not know (alert **Media Clean-up Stopped**), when another panel filled the folder, or when `vod` is a link to another disk (mount the disk at that place instead). Never give a test copy of your panel write access to the production media folder.
+
+**Edge nodes** fetch a film from the main server on first request. A node that does not run v1.7 plays MP4 and MKV only: viewers of a TS, AVI, FLV, MPG or MOV file are sent to the main server until you upgrade it.
+
 ### Channel sources on a private network
 
 A media server refuses live channel sources on private addresses (`192.168.x.x`, `10.x.x.x`, …) until you allow them. For a modulator or an encoder on your own network, open Dashboard → Settings → **Private sources** as an administrator:
@@ -348,17 +388,41 @@ Loopback, link-local (cloud metadata included) and multicast addresses, and the 
 On a main server, upgrade with `xtream-upgrade`: the root-owned copy of `upgrade.sh` that `install.sh` keeps at `/usr/local/sbin/xtream-upgrade`, outside every package. A package's own `upgrade.sh` cannot vouch for itself, so the copy checks the release before any code of the new package runs. A server installed before this copy existed does not have it yet: run `sudo ./upgrade.sh` once from the extracted package, and `install.sh` creates it for the next upgrade. An edge node has no copy (see below).
 
 ```sh
-sudo xtream-upgrade --tag v1.2.0          # download the package for this CPU from GitHub Releases + SHA256SUMS + SHA256SUMS.sig
-sudo xtream-upgrade --file xtreampro-v1.2.0-linux-amd64.tar.gz   # a downloaded package (checked when SHA256SUMS and SHA256SUMS.sig are next to it)
-sudo xtream-upgrade --tag v1.2.0 --seed   # with the schema migration (when the release notes say so)
+sudo xtream-upgrade --tag v1.7.0          # download the package for this CPU from GitHub Releases + SHA256SUMS + SHA256SUMS.sig
+sudo xtream-upgrade --file xtreampro-v1.7.0-linux-amd64.tar.gz   # a downloaded package (checked when SHA256SUMS and SHA256SUMS.sig are next to it)
+sudo xtream-upgrade --tag v1.7.0 --seed   # with the schema migration (when the release notes say so)
 sudo xtream-upgrade --rollback            # back to the newest backup
-sudo xtream-upgrade --tag v1.2.0 -- --with-recording   # options after "--" go to install.sh
+sudo xtream-upgrade --tag v1.7.0 -- --with-recording   # options after "--" go to install.sh
 sudo ./upgrade.sh                         # from the extracted folder of the new package: nothing is verified
 ```
 
 `sudo ./upgrade.sh` from an extracted package prints that the package's authenticity was not checked. Use it for the first upgrade that creates `xtream-upgrade`, or when you have checked the package yourself.
 
 An edge node has no `xtream-upgrade` and no key to check: run `sudo ./upgrade.sh` from the extracted node package. It detects the `node` role, and no URL or secret has to be given again. Nodes can also be upgraded from the dashboard (Servers → Install Load Balancer → **Upgrade**).
+
+### Upgrading from v1.6 to v1.7
+
+Read the release notes of v1.7, then:
+
+**Before you upgrade**
+
+- If scripts create or edit accounts with the Admin API (`create_user`, `edit_user`): these now apply **Min Password Length** (Settings → Application). A shorter password is refused with `INVALID_REQUEST`. A value above 72 counts as 72.
+- On every node, `media_root` in `/etc/xtream/serve.json` is a cache, and files in it are deleted when the disk fills. If you made it a link to your film library, point it at an empty folder first.
+
+**Upgrade**
+
+1. Upgrade the main server: `sudo xtream-upgrade --tag v1.7.0` (use the version the website shows).
+2. Upgrade every node: Dashboard → Servers → **Install Load Balancer** → **Upgrade**, or `sudo ./upgrade.sh` from the extracted node package. An edge server without the cluster agent cannot report its version: upgrade it before you add films in the formats listed under *Films and episodes* (section 6).
+
+The upgrade rewrites the service files, and `xtream-worker` now gives way to live channels when the server is busy. Keep your own changes to a service in a `systemctl edit` override, not in the file itself.
+
+**After you upgrade**
+
+- If you use the shipped Prometheus rules, copy the new `deploy/monitoring/alerts.yml` from the package to your Prometheus server.
+- If you ever removed a node and set one up again for the same server, renew it at a quiet hour: **Cluster Nodes** → **Revoke**, then enrol it again. Playback on that node stops and has to be started again.
+- If people you do not trust could write to a film library the panel links to, follow the steps under *Security* in the release notes.
+
+**Going back to v1.6** (`sudo xtream-upgrade --rollback`): films and episodes ingested with v1.7 do not play there. They play again after the next upgrade to v1.7.
 
 ### The signature of a release
 
@@ -395,7 +459,13 @@ sudo ./uninstall.sh --drop-db       # also the database xtreamprodb and the role
 sudo ./uninstall.sh --all --yes     # everything, no questions
 ```
 
-By default the media, recordings and the database are **kept**, so a re-install loses nothing. PostgreSQL, Redis, nginx, ufw and ffmpeg are never removed; certbot certificates stay in `/etc/letsencrypt`; the ufw rules for the 808x ports are removed, 22/80/443 stay.
+By default the media, recordings and the database are **kept**, so a re-install loses nothing, **provided you put the configuration back first**:
+
+```sh
+sudo tar -xzpf /root/xtream-config-<timestamp>.tgz -C /    # restores /etc/xtream, then run install.sh
+```
+
+Without it, `install.sh` writes a new `/etc/xtream/xtream.env` with new secrets: the admin password it prints does not open the account kept in the database (the old password still does), and the SSH logins, mail and other passwords the panel stored can no longer be read, because they are encrypted with the old `JWT_SECRET`. PostgreSQL, Redis, nginx, ufw and ffmpeg are never removed; certbot certificates stay in `/etc/letsencrypt`; the ufw rules for the 808x ports are removed, 22/80/443 stay.
 
 ---
 

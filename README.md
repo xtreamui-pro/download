@@ -19,7 +19,7 @@ separately at <https://plugins.xtream-ui.pro>.
 ## Quick start
 
 ```sh
-TAG=v1.3.0; ARCH=amd64                     # see the website for the current version; arm64 on ARM
+TAG=v1.7.0; ARCH=amd64                     # see the website for the current version; arm64 on ARM
 curl -fLO https://github.com/xtreamui-pro/download/releases/download/$TAG/xtreampro-$TAG-linux-$ARCH.tar.gz
 curl -fLO https://github.com/xtreamui-pro/download/releases/download/$TAG/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing
