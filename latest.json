@@ -2,13 +2,13 @@
   "packages": [
     {
       "arch": "amd64",
-      "file": "xtreampro-v1.6.66-linux-amd64.tar.gz",
-      "url": "https://github.com/xtreamui-pro/download/releases/download/v1.6.66/xtreampro-v1.6.66-linux-amd64.tar.gz",
-      "size": 73524949,
-      "sha256": "884568aa6036b0f0b8dbcd3dd400158c26d007bd047cc127996bb7a0d565ee56"
+      "file": "xtreampro-v1.7.74-linux-amd64.tar.gz",
+      "url": "https://github.com/xtreamui-pro/download/releases/download/v1.7.74/xtreampro-v1.7.74-linux-amd64.tar.gz",
+      "size": 76287738,
+      "sha256": "6b949a643db86b616b11f8cbe23eb7007a687ead3ed8a38478adc47eb3cfe398"
     }
   ],
-  "released": "2026-11-14T16:38:17Z",
-  "sha256sums": "https://github.com/xtreamui-pro/download/releases/download/v1.6.66/SHA256SUMS",
-  "tag": "v1.6.66"
+  "released": "2026-12-31T02:26:14Z",
+  "sha256sums": "https://github.com/xtreamui-pro/download/releases/download/v1.7.74/SHA256SUMS",
+  "tag": "v1.7.74"
 }

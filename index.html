@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download Xtream UI Pro</title>
-<meta name="description" content="Download Xtream UI Pro v1.6.66 for Ubuntu 22.04 / 24.04 and install it on your own server: packages, checksums and the full installation guide.">
+<meta name="description" content="Download Xtream UI Pro v1.7.74 for Ubuntu 22.04 / 24.04 / 26.04 and install it on your own server: packages, checksums and the full installation guide.">
 <link rel="canonical" href="https://download.xtream-ui.pro/">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -96,11 +96,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <main id="top">
   <div class="wrap hero">
-    <span class="badge">v1.6.66 · 14 November 2026</span>
+    <span class="badge">v1.7.74 · 31 December 2026</span>
     <h1>Install Xtream UI Pro on your own server</h1>
     <p>One package per CPU holds every service, the installer and the upgrade, uninstall and reset scripts. A single command sets up PostgreSQL, Redis, ffmpeg and the systemd services; with <code>--with-nginx</code> and your domains it also puts nginx in front.</p>
     <ul class="req">
-      <li>Ubuntu 22.04 or 24.04 (VM or bare metal)</li>
+      <li>Ubuntu 22.04, 24.04 or 26.04 (VM or bare metal)</li>
       <li>x86_64 or ARM64</li>
       <li>root or sudo</li>
       <li>a fresh server is best</li>
@@ -109,29 +109,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
   <section id="download">
     <div class="wrap">
-      <h2 class="sec">Download v1.6.66</h2>
+      <h2 class="sec">Download v1.7.74</h2>
       <p class="lead">Download directly on the server: uploading by hand often damages the file. <code>uname -m</code> tells you which package you need: <code>x86_64</code> → amd64, <code>aarch64</code> → arm64.</p>
       <div class="pkgs">
         <div class="pkg">
           <h3>Linux amd64</h3>
           <p class="for">Intel / AMD, uname -m: x86_64</p>
           <div class="row">
-            <a class="btn primary" href="https://github.com/xtreamui-pro/download/releases/download/v1.6.66/xtreampro-v1.6.66-linux-amd64.tar.gz" data-dl-file="xtreampro-v1.6.66-linux-amd64.tar.gz" data-dl-version="v1.6.66" data-dl-arch="amd64" data-dl-channel="stable">Download</a>
-            <small>xtreampro-v1.6.66-linux-amd64.tar.gz · 70.1 MB</small>
+            <a class="btn primary" href="https://github.com/xtreamui-pro/download/releases/download/v1.7.74/xtreampro-v1.7.74-linux-amd64.tar.gz" data-dl-file="xtreampro-v1.7.74-linux-amd64.tar.gz" data-dl-version="v1.7.74" data-dl-arch="amd64" data-dl-channel="stable">Download</a>
+            <small>xtreampro-v1.7.74-linux-amd64.tar.gz · 72.8 MB</small>
           </div>
-          <p class="sha">SHA-256 884568aa6036b0f0b8dbcd3dd400158c26d007bd047cc127996bb7a0d565ee56</p>
+          <p class="sha">SHA-256 6b949a643db86b616b11f8cbe23eb7007a687ead3ed8a38478adc47eb3cfe398</p>
         </div>
       </div>
       <p class="lead"><b>This release has an amd64 package only.</b> For an ARM server (<code>uname -m</code> = <code>aarch64</code>) pick an earlier release with an arm64 package from <a href="https://github.com/xtreamui-pro/download/releases">all releases</a>.</p>
 
       <h3>Quick install</h3>
-<pre><code>TAG=v1.6.66; ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
-curl -fLO https://github.com/xtreamui-pro/download/releases/download/v1.6.66/xtreampro-$TAG-linux-$ARCH.tar.gz
-curl -fLO https://github.com/xtreamui-pro/download/releases/download/v1.6.66/SHA256SUMS
+<pre><code>TAG=v1.7.74; ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
+curl -fLO https://github.com/xtreamui-pro/download/releases/download/v1.7.74/xtreampro-$TAG-linux-$ARCH.tar.gz
+curl -fLO https://github.com/xtreamui-pro/download/releases/download/v1.7.74/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing          # must print ": OK"
 mkdir -p xtream &amp;&amp; tar -xzf xtreampro-$TAG-linux-$ARCH.tar.gz -C xtream &amp;&amp; cd xtream
 sudo ./install.sh</code></pre>
-      <p class="lead">That is the simplest install, reached by IP. Domains with TLS, edge nodes, the recorder and every option are in the guide below; read <a href="#after-the-install-required">After the install (required)</a> in any case. Upgrading a running server: <code>sudo xtream-upgrade --tag v1.6.66</code> (a server installed before v1.6 runs <code>sudo ./upgrade.sh</code> once from the extracted package). Older versions: <a href="https://github.com/xtreamui-pro/download/releases">all releases</a>. For tools: <a href="latest.json">latest.json</a>.</p>
+      <p class="lead">That is the simplest install, reached by IP. Domains with TLS, edge nodes, the recorder and every option are in the guide below; read <a href="#after-the-install-required">After the install (required)</a> in any case. Upgrading a running server: <code>sudo xtream-upgrade --tag v1.7.74</code> (a server installed before v1.6 runs <code>sudo ./upgrade.sh</code> once from the extracted package). Older versions: <a href="https://github.com/xtreamui-pro/download/releases">all releases</a>. For tools: <a href="latest.json">latest.json</a>.</p>
     </div>
   </section>
 
@@ -139,7 +139,7 @@ sudo ./install.sh</code></pre>
     <div class="wrap">
       <div class="layout">
         <nav class="toc" aria-label="Guide sections">
-          <b>Xtream UI Pro — Installation guide (Ubuntu 22.04 / 24.04)</b>
+          <b>Xtream UI Pro — Installation guide (Ubuntu 22.04 / 24.04 / 26.04)</b>
           <ul>
             <li><a href="#1-get-the-package-onto-the-server">1. Get the package onto the server</a></li>
             <li><a href="#2-scenario-a--main-server-panel--api--origin-media">2. Scenario A — main server (panel &#43; API &#43; origin media)</a></li>
@@ -232,7 +232,7 @@ welcome at <a href="https://github.com/xtreamui-pro/download">https://github.com
 <p>Download <strong>directly on the server</strong> (uploading by hand often corrupts the file).
 The current version and its packages are listed at <a href="https://download.xtream-ui.pro">https://download.xtream-ui.pro</a>;
 every version is kept at <a href="https://github.com/xtreamui-pro/download/releases">https://github.com/xtreamui-pro/download/releases</a>.</p>
-<pre><code class="language-sh">TAG=v1.3.0; ARCH=amd64        # TAG = the version to install; ARCH=arm64 on an ARM machine (uname -m: x86_64 → amd64, aarch64 → arm64)
+<pre><code class="language-sh">TAG=v1.7.0; ARCH=amd64        # TAG = the version to install, as the website shows it; ARCH=arm64 on an ARM machine (uname -m: x86_64 → amd64, aarch64 → arm64)
 curl -fLO https://github.com/xtreamui-pro/download/releases/download/$TAG/xtreampro-$TAG-linux-$ARCH.tar.gz
 curl -fLO https://github.com/xtreamui-pro/download/releases/download/$TAG/SHA256SUMS
 </code></pre>
@@ -292,7 +292,11 @@ sudo certbot --nginx -d dash.example.com -d api.example.com -d media.example.com
 # nginx site and switches the four public URLs in /etc/xtream/xtream.env to https://
 sudo ./install.sh --with-nginx --dashboard-domain dash.example.com --api-domain api.example.com --media-domain media.example.com
 </code></pre>
-<p>A name behind Cloudflare (or any CDN that terminates TLS) is detected and <code>TRUSTED_PROXIES=private,cloudflare</code> is set so the API and the media server see the viewer's real address.</p>
+<p>A new install writes <code>TRUSTED_PROXIES=127.0.0.1,::1</code>: only the reverse proxy on this machine (the nginx above) may name the viewer in <code>X-Forwarded-For</code>, and it must connect to <code>127.0.0.1</code>. When viewers come through a proxy or load balancer on <strong>another machine, or in a container</strong>, name its address, otherwise all its viewers share that one address: repeated wrong passwords of one can then block all of them, and <code>--with-fail2ban</code> can ban the proxy itself.</p>
+<pre><code class="language-sh">sudo ./install.sh --trusted-proxies 10.0.0.5      # 127.0.0.1 and ::1 are always kept in the list
+</code></pre>
+<p>A name behind Cloudflare is detected and <code>cloudflare</code> is added to that default, so the API and the media server see the viewer's real address. Any other list is never edited: the installer only says when <code>cloudflare</code> is missing.</p>
+<p>Servers installed before this default keep their value. An empty <code>TRUSTED_PROXIES</code> believes every private address, so a device on your local network can pass for another viewer; upgrades print a notice and change nothing. To close it, set <code>TRUSTED_PROXIES=127.0.0.1,::1</code> (plus the address of each proxy elsewhere) in <code>/etc/xtream/xtream.env</code>, do the same for <code>SERVE_TRUSTED_PROXIES</code> if the file has it, and restart the <code>xtream-*</code> services.</p>
 <h3 id="a3-edge-nodes-on-other-machines-later">A3. Edge nodes on other machines later</h3>
 <p>An enrolled node signs its cache-fill requests with its own key and the origin asks <code>cmd/api</code> for the list of valid nodes every minute, so <strong>no</strong> node IP has to be whitelisted. The whitelist only remains for legacy nodes that do not run the <code>cluster</code> agent:</p>
 <pre><code class="language-sh">sudo ./install.sh --with-nginx --dashboard-domain … --api-domain … --media-domain … \
@@ -302,7 +306,7 @@ sudo ./install.sh --with-nginx --dashboard-domain dash.example.com --api-domain 
 <h3 id="a4-ffmpeg-recorder">A4. ffmpeg recorder</h3>
 <pre><code class="language-sh">sudo ./install.sh --with-recording
 </code></pre>
-<p>The <code>xtream-recording</code> unit listens on port 8084; on its first start it prints its web account and API token to the journal: <code>journalctl -u xtream-recording | grep Generated</code>.</p>
+<p>The <code>xtream-recording</code> unit listens on <code>127.0.0.1:8084</code>, reachable from this machine only. Add <code>--recording-public</code> to let it listen on every interface; with <code>--with-ufw</code> that also opens port 8084. On its first start it prints its web account and API token to the journal: <code>journalctl -u xtream-recording | grep Generated</code>.</p>
 <h3 id="after-the-install-required">After the install (required)</h3>
 <ol>
 <li>Sign in to the dashboard as <code>admin</code> with the password the installer printed (or <code>sudo grep ADMIN_PASSWORD /etc/xtream/xtream.env</code>). The first sign-in opens the <strong><code>/setup</code> wizard</strong> (below), where you set a new password at once. A later seed run (re-install, <code>upgrade.sh --seed</code>) never changes an existing account.</li>
@@ -380,12 +384,12 @@ sudo ./install.sh --with-nginx --dashboard-domain dash.example.com --api-domain 
 <p>Check: <code>journalctl -u xtream-cluster-agent -f</code> must show <code>config applied</code>, and Dashboard → Cluster Nodes shows the node as <strong>ok</strong>.</p>
 <h3 id="b3-install-first-enrol-later">B3. Install first, enrol later</h3>
 <p>Leave <code>--enroll-code</code> out: the script installs, enables the units but does not start the agent, and prints the enrol command. When you have a code:</p>
-<pre><code class="language-sh">sudo -u xtream /opt/xtream/bin/cluster enroll --state /etc/xtream/cluster.json \
+<pre><code class="language-sh">sudo -u xtream /opt/xtream/bin/cluster enroll --state /var/lib/xtream/cluster/cluster.json \
   --main https://api.example.com --code XCE-… --public-url https://edge1.example.com
 sudo systemctl start xtream-cluster-agent
 </code></pre>
 <h3 id="when-a-node-is-revoked-from-the-dashboard">When a node is revoked from the dashboard</h3>
-<p>The agent exits with code 3 and systemd does <strong>not</strong> restart it (<code>RestartPreventExitStatus=3</code>). To join again: create a new code, delete <code>/etc/xtream/cluster.json</code>, run the enrol command of B3 (or Dashboard → Install Load Balancer → <strong>Enroll again</strong>).</p>
+<p>The agent exits with code 3 and systemd does <strong>not</strong> restart it (<code>RestartPreventExitStatus=3</code>). To join again: create a new code, delete <code>/var/lib/xtream/cluster/cluster.json</code>, run the enrol command of B3 (or Dashboard → Install Load Balancer → <strong>Enroll again</strong>).</p>
 <hr>
 <h2 id="4-all-options">4. All options</h2>
 <h3 id="installsh"><code>install.sh</code></h3>
@@ -429,14 +433,29 @@ sudo systemctl start xtream-cluster-agent
 <td>URL nodes use for <code>cmd/api</code>, written to the env file</td>
 </tr>
 <tr>
+<td><code>--public-ip ADDR</code></td>
+<td>detected</td>
+<td>Public IPv4 address of this machine, used in the default <code>http://&lt;ip&gt;:…</code> URLs and for the main server entry. Detection asks <code>https://ifconfig.me</code>, then takes the first local address</td>
+</tr>
+<tr>
 <td><code>--node-whitelist LIST</code></td>
 <td><code>127.0.0.1/32</code></td>
 <td>Comma-separated IPs / CIDRs of legacy nodes allowed on the origin's <code>/api/sync/*</code></td>
 </tr>
 <tr>
+<td><code>--trusted-proxies LIST</code></td>
+<td><code>127.0.0.1,::1</code> on a new install</td>
+<td>Comma-separated IPs / CIDRs (or <code>private</code>, <code>cloudflare</code>) of reverse proxies on other machines whose <code>X-Forwarded-For</code> names the viewer; <code>127.0.0.1</code> and <code>::1</code> are always added. On an existing install it replaces the list, so repeat <code>cloudflare</code> when the server is behind it; without the option the list is kept. On a node it sets <code>SERVE_TRUSTED_PROXIES</code>, which the dashboard's SSH jobs rewrite from the main server's list</td>
+</tr>
+<tr>
 <td><code>--with-recording</code></td>
 <td>off</td>
-<td>Enable the <code>xtream-recording</code> unit (port 8084)</td>
+<td>Enable the <code>xtream-recording</code> unit (port 8084, on <code>127.0.0.1</code> only)</td>
+</tr>
+<tr>
+<td><code>--recording-public</code></td>
+<td>off</td>
+<td>Let the recorder listen on every interface; with <code>--with-ufw</code>, open port 8084</td>
 </tr>
 <tr>
 <td><code>--with-ufw</code></td>
@@ -446,7 +465,7 @@ sudo systemctl start xtream-cluster-agent
 <tr>
 <td><code>--with-fail2ban</code></td>
 <td>off</td>
-<td>Install fail2ban with exactly two jails (<code>/etc/fail2ban/jail.d/xtream.local</code>): <code>sshd</code> (5 failures / 10 minutes) and <code>xtream-dashboard</code> (20 <code>401</code> answers from the dashboard in 10 minutes); 1-hour ban. A node gets the <code>sshd</code> jail only. <code>cmd/api</code> is never blocked</td>
+<td>Install fail2ban with exactly two jails (<code>/etc/fail2ban/jail.d/xtream.local</code>): <code>sshd</code> (5 failures in 10 minutes, 30-day ban) and <code>xtream-dashboard</code> (20 <code>401</code> answers from the dashboard in 10 minutes, 1-hour ban). To lift an SSH ban early, run <code>sudo fail2ban-client set sshd unbanip ADDRESS</code> from another address or the provider's console. A node gets the <code>sshd</code> jail only. <code>cmd/api</code> is never blocked</td>
 </tr>
 <tr>
 <td><code>--license-key FILE|KEY</code></td>
@@ -462,6 +481,11 @@ sudo systemctl start xtream-cluster-agent
 <td><code>--skip-seed</code></td>
 <td>seed runs</td>
 <td>Do not run <code>seed</code> (binary upgrade without touching the schema)</td>
+</tr>
+<tr>
+<td><code>--with-demo</code></td>
+<td>off</td>
+<td>Also create the public showcase accounts, the demo line and the sample catalogue. The showcase passwords and API keys are public: never use it on a public server</td>
 </tr>
 <tr>
 <td><code>--no-tuning</code></td>
@@ -497,6 +521,11 @@ sudo systemctl start xtream-cluster-agent
 <td><code>--enroll-code-file FILE</code></td>
 <td>—</td>
 <td><strong>Node</strong>: read the code from FILE and delete the file (keeps the code out of the process list)</td>
+</tr>
+<tr>
+<td><code>--pin sha256/BASE64</code></td>
+<td>none</td>
+<td><strong>Node</strong>: public-key pin of a certificate in the <code>--api-url</code> chain (repeatable); the node enrols, and stays connected, only over a chain that holds one</td>
 </tr>
 <tr>
 <td><code>--allow-insecure</code></td>
@@ -535,6 +564,10 @@ sudo systemctl start xtream-cluster-agent
 <tr>
 <td><code>--seed</code></td>
 <td>Also run <code>seed</code> (schema migration + missing defaults; existing accounts are never changed). Default: binaries only</td>
+</tr>
+<tr>
+<td><code>--with-demo</code></td>
+<td>With <code>--seed</code>, on a showcase panel only: keep the public showcase data up to date. Never on a public server</td>
 </tr>
 <tr>
 <td><code>--ignore-license</code></td>
@@ -623,12 +656,20 @@ sudo systemctl start xtream-cluster-agent
 <td>Skip the confirmation (typing the database name)</td>
 </tr>
 <tr>
+<td><code>--backup</code></td>
+<td>Take a <code>pg_dump</code> before the reset (already the default except in <code>dev</code> mode)</td>
+</tr>
+<tr>
 <td><code>--no-backup</code></td>
 <td>Skip the <code>pg_dump</code> taken before the reset</td>
 </tr>
 <tr>
 <td><code>--keep-redis</code></td>
 <td>Keep Redis database 0 instead of flushing it</td>
+</tr>
+<tr>
+<td><code>--with-demo</code></td>
+<td>The seed also creates the public showcase accounts and the demo line</td>
 </tr>
 </tbody>
 </table>
@@ -675,12 +716,12 @@ sudo systemctl start xtream-cluster-agent
 <td>main server: root-owned copy of <code>upgrade.sh</code>, the command you upgrade with (section 7)</td>
 </tr>
 <tr>
-<td><code>/etc/xtream/cluster.json</code>, <code>node_runtime.json</code></td>
-<td>node: identity and runtime written by the agent</td>
+<td><code>/var/lib/xtream/cluster/</code></td>
+<td>node: <code>cluster.json</code> (identity) and <code>node_runtime.json</code>, written by the agent</td>
 </tr>
 <tr>
 <td><code>/var/lib/xtream/media/</code></td>
-<td>VOD library, <code>enigma2/</code> (screenshots), <code>archive/</code> (live catch-up)</td>
+<td>the media folder (<code>VOD_MEDIA_ROOT</code>): <code>vod/</code> (films and episodes, section 6), <code>enigma2/</code> (screenshots), <code>archive/</code> (live catch-up)</td>
 </tr>
 <tr>
 <td><code>/var/lib/xtream/geoip/</code></td>
@@ -740,21 +781,74 @@ sudo -u xtream bash -c 'set -a; . /etc/xtream/xtream.env; /opt/xtream/bin/seed' 
 xtream-serve sign &quot;Film (2024)&quot;                        # a signed /watch link for a test
 </code></pre>
 <p>Backups: the worker writes a verified <code>pg_dump</code> into <code>/var/lib/xtream/backups</code> every 24 hours (<code>DB_BACKUP_*</code> in the env file; <code>DB_BACKUP_ENCRYPTION_KEY</code> encrypts them, Settings → Backup copies them off-site to S3-compatible storage). By hand: <code>sudo -u postgres pg_dump -Fc xtreamprodb &gt; xtream-$(date +%F).dump</code>, plus a tar of <code>/var/lib/xtream/media</code> and <code>/etc/xtream</code>.</p>
+<h3 id="films-and-episodes">Films and episodes</h3>
+<p>A film or an episode plays from a file on the main server or from a web address. The <code>xtream-worker</code> service prepares it, with the <code>ffmpeg</code> and <code>ffprobe</code> that <code>install.sh</code> installs, and puts the result in the media folder (<code>VOD_MEDIA_ROOT</code>, default <code>/var/lib/xtream/media</code>).</p>
+<p><strong>Add files that are on the server.</strong> The services run as the <code>xtream</code> user, which must be able to read your folders, and they cannot see <code>/home</code> or <code>/root</code>. Keep your library outside the media folder. Then add films one by one, or let the <strong>Watch Folders</strong> page scan a folder.</p>
+<ul>
+<li>With <strong>Create symlink</strong> ticked (the default on a new film or episode), the file is linked: nothing is copied, and it keeps its format, subtitles and audio. MP4, M4V, MOV, MKV, TS, AVI, FLV and MPG are played this way.</li>
+<li>A WebM, WMV or Ogg file cannot be linked and shows an error. Untick <strong>Create symlink</strong> and choose a transcode profile that re-encodes.</li>
+<li>With <strong>Create symlink</strong> unticked, the file is copied, or converted by the transcode profile. Web addresses are downloaded, or played directly when <strong>Direct source</strong> is on.</li>
+<li>Your own files are never changed or deleted.</li>
+</ul>
+<p><strong>Choose how a linked file is delivered</strong> in Dashboard → Settings → <strong>VOD delivery</strong>, field <strong>New Films and Episodes</strong>. A watch folder can follow this (<strong>Use default</strong>) or choose for itself.</p>
+<ul>
+<li><strong>Original file</strong> (default): the file plays as it is. Some browsers, iPhones and TVs cannot play MKV, AVI, FLV or MPG.</li>
+<li><strong>Optimized MP4</strong>: the item plays from the original at once, and the worker converts it to MP4 (H.264 + AAC) in the background. Viewers move to the MP4 when it is complete, and their links stay the same. A file that is already H.264 and AAC in MP4 is used as it is.</li>
+</ul>
+<p>The choice applies to files added from then on. What is already in the library stays as it is.</p>
+<p><strong>Plan for time, CPU and disk.</strong> Converting a two-hour film can take hours, and the MP4 needs space beside the original. By default one file is converted at a time, on a quarter of the processor cores and at low priority. No conversion starts while the media disk has less than 10 % free, and a running one stops when half of that is left. A conversion that cannot end within <code>VOD_INGEST_TIMEOUT_MINUTES</code> (default 360) fails; the original keeps playing. Copies and downloads keep 1 GB or 5 % of the disk free, whichever is more.</p>
+<p>The same tab sets the encoder, quality, <strong>Max Resolution</strong>, <strong>Parallel Conversions</strong>, <strong>CPU Usage</strong>, <strong>Minimum Free Disk (%)</strong> and <strong>Schedule</strong>, and has a button to pause conversions. What you save there wins over the environment file:</p>
+<ul>
+<li><code>VOD_HW_ENCODER</code> counts only while <strong>Encoder</strong> is <strong>As set on this server</strong>;</li>
+<li><code>VOD_INGEST_PARALLEL</code> (default 2) limits downloads and copies only, never conversions.</li>
+</ul>
+<p>When a conversion fails, the original keeps playing, and the film or episode form shows the reason and a <strong>Retry</strong> button.</p>
+<p><strong>What is in the media folder.</strong> New items are written as <code>vod/movies/&lt;id&gt;.&lt;code&gt;.&lt;ext&gt;</code> and <code>vod/episodes/&lt;id&gt;.&lt;code&gt;.&lt;ext&gt;</code> (a link, a copy or the converted MP4, with its <code>.srt</code> subtitle files). Do not rename or add files in <code>vod/</code>. To give an item your own subtitle, save it in the media folder as <code>movies/&lt;id&gt;_0.srt</code> or <code>episodes/id/&lt;id&gt;_0.srt</code>.</p>
+<p><strong>The worker cleans up after itself.</strong> About a day after an item is deleted or its file is replaced, the worker removes the files the panel made for it. This includes an older copy named by the item's id, such as <code>movies/12.mp4</code>: do not keep a file of your own under such a name. It removes nothing when the database has no film and no episode, when more than half of the files in <code>vod/</code> belong to items the database does not know (alert <strong>Media Clean-up Stopped</strong>), when another panel filled the folder, or when <code>vod</code> is a link to another disk (mount the disk at that place instead). Never give a test copy of your panel write access to the production media folder.</p>
+<p><strong>Edge nodes</strong> fetch a film from the main server on first request. A node that does not run v1.7 plays MP4 and MKV only: viewers of a TS, AVI, FLV, MPG or MOV file are sent to the main server until you upgrade it.</p>
+<h3 id="channel-sources-on-a-private-network">Channel sources on a private network</h3>
+<p>A media server refuses live channel sources on private addresses (<code>192.168.x.x</code>, <code>10.x.x.x</code>, …) until you allow them. For a modulator or an encoder on your own network, open Dashboard → Settings → <strong>Private sources</strong> as an administrator:</p>
+<ul>
+<li>the tab lists the network addresses of the main server and of every node. Tick one, and that server may read live channel sources inside its subnet;</li>
+<li>for a device on another network, type its IP address or a range (at most <code>/16</code> for IPv4 and <code>/48</code> for IPv6);</li>
+<li>the change reaches every media server within about 30 seconds, without a restart. A node must run v1.7 or later to report its addresses and to receive its list.</li>
+</ul>
+<p>Loopback, link-local (cloud metadata included) and multicast addresses, and the servers' own addresses, always stay blocked. The list covers live channels only: films, provider and EPG downloads and webhooks keep their own rules.</p>
 <hr>
 <h2 id="7-upgrading-with-upgradesh">7. Upgrading with <code>upgrade.sh</code></h2>
 <p><code>upgrade.sh</code> is in every release package. It downloads (or takes) the new package, verifies the checksum and the signature, <strong>backs up</strong> the binaries and <code>/etc/xtream</code> into <code>/opt/xtream/backup/&lt;timestamp&gt;/</code> (the last 3 are kept) and takes a <strong>required</strong> pre-upgrade <code>pg_dump</code> (see below), refuses to go on when the env file holds sample or too short secrets, calls <code>install.sh</code> with the role read from <code>/etc/xtream/serve.json</code> (env, secrets and configuration are kept), then runs a <strong>health check</strong> (dashboard <code>/healthz</code>, api <code>/readyz</code>, serve <code>/healthz</code>). A failure at any step <strong>rolls back</strong> to the previous binaries.</p>
 <p>On a main server, upgrade with <code>xtream-upgrade</code>: the root-owned copy of <code>upgrade.sh</code> that <code>install.sh</code> keeps at <code>/usr/local/sbin/xtream-upgrade</code>, outside every package. A package's own <code>upgrade.sh</code> cannot vouch for itself, so the copy checks the release before any code of the new package runs. A server installed before this copy existed does not have it yet: run <code>sudo ./upgrade.sh</code> once from the extracted package, and <code>install.sh</code> creates it for the next upgrade. An edge node has no copy (see below).</p>
-<pre><code class="language-sh">sudo xtream-upgrade --tag v1.2.0          # download the package for this CPU from GitHub Releases + SHA256SUMS + SHA256SUMS.sig
-sudo xtream-upgrade --file xtreampro-v1.2.0-linux-amd64.tar.gz   # a downloaded package (checked when SHA256SUMS and SHA256SUMS.sig are next to it)
-sudo xtream-upgrade --tag v1.2.0 --seed   # with the schema migration (when the release notes say so)
+<pre><code class="language-sh">sudo xtream-upgrade --tag v1.7.0          # download the package for this CPU from GitHub Releases + SHA256SUMS + SHA256SUMS.sig
+sudo xtream-upgrade --file xtreampro-v1.7.0-linux-amd64.tar.gz   # a downloaded package (checked when SHA256SUMS and SHA256SUMS.sig are next to it)
+sudo xtream-upgrade --tag v1.7.0 --seed   # with the schema migration (when the release notes say so)
 sudo xtream-upgrade --rollback            # back to the newest backup
-sudo xtream-upgrade --tag v1.2.0 -- --with-recording   # options after &quot;--&quot; go to install.sh
+sudo xtream-upgrade --tag v1.7.0 -- --with-recording   # options after &quot;--&quot; go to install.sh
 sudo ./upgrade.sh                         # from the extracted folder of the new package: nothing is verified
 </code></pre>
 <p><code>sudo ./upgrade.sh</code> from an extracted package prints that the package's authenticity was not checked. Use it for the first upgrade that creates <code>xtream-upgrade</code>, or when you have checked the package yourself.</p>
 <p>An edge node has no <code>xtream-upgrade</code> and no key to check: run <code>sudo ./upgrade.sh</code> from the extracted node package. It detects the <code>node</code> role, and no URL or secret has to be given again. Nodes can also be upgraded from the dashboard (Servers → Install Load Balancer → <strong>Upgrade</strong>).</p>
+<h3 id="upgrading-from-v16-to-v17">Upgrading from v1.6 to v1.7</h3>
+<p>Read the release notes of v1.7, then:</p>
+<p><strong>Before you upgrade</strong></p>
+<ul>
+<li>If scripts create or edit accounts with the Admin API (<code>create_user</code>, <code>edit_user</code>): these now apply <strong>Min Password Length</strong> (Settings → Application). A shorter password is refused with <code>INVALID_REQUEST</code>. A value above 72 counts as 72.</li>
+<li>On every node, <code>media_root</code> in <code>/etc/xtream/serve.json</code> is a cache, and files in it are deleted when the disk fills. If you made it a link to your film library, point it at an empty folder first.</li>
+</ul>
+<p><strong>Upgrade</strong></p>
+<ol>
+<li>Upgrade the main server: <code>sudo xtream-upgrade --tag v1.7.0</code> (use the version the website shows).</li>
+<li>Upgrade every node: Dashboard → Servers → <strong>Install Load Balancer</strong> → <strong>Upgrade</strong>, or <code>sudo ./upgrade.sh</code> from the extracted node package. An edge server without the cluster agent cannot report its version: upgrade it before you add films in the formats listed under <em>Films and episodes</em> (section 6).</li>
+</ol>
+<p>The upgrade rewrites the service files, and <code>xtream-worker</code> now gives way to live channels when the server is busy. Keep your own changes to a service in a <code>systemctl edit</code> override, not in the file itself.</p>
+<p><strong>After you upgrade</strong></p>
+<ul>
+<li>If you use the shipped Prometheus rules, copy the new <code>deploy/monitoring/alerts.yml</code> from the package to your Prometheus server.</li>
+<li>If you ever removed a node and set one up again for the same server, renew it at a quiet hour: <strong>Cluster Nodes</strong> → <strong>Revoke</strong>, then enrol it again. Playback on that node stops and has to be started again.</li>
+<li>If people you do not trust could write to a film library the panel links to, follow the steps under <em>Security</em> in the release notes.</li>
+</ul>
+<p><strong>Going back to v1.6</strong> (<code>sudo xtream-upgrade --rollback</code>): films and episodes ingested with v1.7 do not play there. They play again after the next upgrade to v1.7.</p>
 <h3 id="the-signature-of-a-release">The signature of a release</h3>
-<p>Every release carries <code>SHA256SUMS.sig</code>, a signature of its checksum file made with the publisher's build key. <code>install.sh</code> saves the matching public key in <code>/etc/xtream/build-pubkey</code>. With <code>--tag</code> or <code>--file</code>, the upgrade checks the signature against that key, with <code>openssl</code> 3.0 or later (Ubuntu 22.04 and 24.04 have it), <strong>before</strong> the package is extracted, on a private copy of the package. You see &quot;SHA256SUMS is authentic&quot; when it verifies.</p>
+<p>Every release carries <code>SHA256SUMS.sig</code>, a signature of its checksum file made with the publisher's build key. <code>install.sh</code> saves the matching public key in <code>/etc/xtream/build-pubkey</code>. With <code>--tag</code> or <code>--file</code>, the upgrade checks the signature against that key, with <code>openssl</code> 3.0 or later (Ubuntu 22.04, 24.04 and 26.04 have it), <strong>before</strong> the package is extracted, on a private copy of the package. You see &quot;SHA256SUMS is authentic&quot; when it verifies.</p>
 <table>
 <thead>
 <tr>
@@ -769,10 +863,10 @@ sudo ./upgrade.sh                         # from the extracted folder of the new
 </tr>
 <tr>
 <td>No <code>SHA256SUMS.sig</code>, a key this install does not know, or no <code>openssl</code> 3.0</td>
-<td>Warns and goes on in this release; a later release refuses unless you add <code>--ignore-signature</code></td>
+<td>Refuses, changes nothing, unless you add <code>--ignore-signature</code>. The <code>xtream-upgrade</code> of a server that still runs v1.6 only warns: the installed version decides, not the new one</td>
 </tr>
 <tr>
-<td>No key saved yet in <code>/etc/xtream/build-pubkey</code> (an older install)</td>
+<td>A signature, but no key saved yet in <code>/etc/xtream/build-pubkey</code> (an older install)</td>
 <td>Warns and goes on; <code>install.sh</code> saves the key of this release for the next upgrade</td>
 </tr>
 <tr>
@@ -797,7 +891,10 @@ sudo ./uninstall.sh --purge-data    # also /var/lib/xtream, /var/cache/xtream an
 sudo ./uninstall.sh --drop-db       # also the database xtreamprodb and the role xtream
 sudo ./uninstall.sh --all --yes     # everything, no questions
 </code></pre>
-<p>By default the media, recordings and the database are <strong>kept</strong>, so a re-install loses nothing. PostgreSQL, Redis, nginx, ufw and ffmpeg are never removed; certbot certificates stay in <code>/etc/letsencrypt</code>; the ufw rules for the 808x ports are removed, 22/80/443 stay.</p>
+<p>By default the media, recordings and the database are <strong>kept</strong>, so a re-install loses nothing, <strong>provided you put the configuration back first</strong>:</p>
+<pre><code class="language-sh">sudo tar -xzpf /root/xtream-config-&lt;timestamp&gt;.tgz -C /    # restores /etc/xtream, then run install.sh
+</code></pre>
+<p>Without it, <code>install.sh</code> writes a new <code>/etc/xtream/xtream.env</code> with new secrets: the admin password it prints does not open the account kept in the database (the old password still does), and the SSH logins, mail and other passwords the panel stored can no longer be read, because they are encrypted with the old <code>JWT_SECRET</code>. PostgreSQL, Redis, nginx, ufw and ffmpeg are never removed; certbot certificates stay in <code>/etc/letsencrypt</code>; the ufw rules for the 808x ports are removed, 22/80/443 stay.</p>
 <hr>
 <h2 id="9-secrets-and-the-database-reset">9. Secrets and the database reset</h2>
 <h3 id="sample-secrets-are-refused">Sample secrets are refused</h3>
@@ -881,8 +978,8 @@ sudo ./reset.sh --yes --no-backup
 </tr>
 <tr>
 <td>The dashboard logs the proxy's address instead of the client's</td>
-<td>nginx on another machine</td>
-<td>put the proxy's address into <code>TRUSTED_PROXIES</code> in the env file</td>
+<td>nginx on another machine or in a container (the API and dashboard log <code>proxy headers ignored</code> with its address)</td>
+<td>add the proxy's address to <code>TRUSTED_PROXIES</code> in the env file, keep <code>127.0.0.1,::1</code> in it, and restart the services</td>
 </tr>
 <tr>
 <td><code>upgrade.sh</code> stops with <code>… holds sample, empty or too short secrets</code></td>
