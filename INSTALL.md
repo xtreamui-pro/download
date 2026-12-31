@@ -7,8 +7,8 @@ scripts in the package, and lists every option they take. Corrections are
 welcome at <https://github.com/xtreamui-pro/download>.
 
 **Supported systems.** Ubuntu 22.04, 24.04 and 26.04, and Debian 13. Every release is installed, upgraded and
-removed on Ubuntu 24.04 and 26.04 before it is published; on Debian 13 the install, the upgrade, the removal and the
-node role were checked by hand. On any other system `install.sh` prints one warning and goes on with the steps of
+removed on Ubuntu 24.04 and 26.04 and on Debian 13 before it is published; on Debian 13 the node role, nginx and
+fail2ban were checked by hand. On any other system `install.sh` prints one warning and goes on with the steps of
 the closest of the two.
 
 **What the package holds**
