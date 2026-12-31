@@ -2,7 +2,7 @@
 
 **Website: <https://download.xtream-ui.pro>**
 
-This repository publishes Xtream UI Pro for self-hosting on Ubuntu 22.04 / 24.04 / 26.04:
+This repository publishes Xtream UI Pro for self-hosting on Ubuntu 22.04 / 24.04 / 26.04 and Debian 13:
 
 - **[Releases](https://github.com/xtreamui-pro/download/releases)**: one package per CPU
   (`xtreampro-<version>-linux-amd64.tar.gz`, `…-linux-arm64.tar.gz`) and `SHA256SUMS`.

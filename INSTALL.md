@@ -1,10 +1,15 @@
-# Xtream UI Pro — Installation guide (Ubuntu 22.04 / 24.04 / 26.04)
+# Xtream UI Pro — Installation guide (Ubuntu 22.04 / 24.04 / 26.04, Debian 13)
 
 This guide is published at <https://download.xtream-ui.pro> and ships inside every
 release package as `README.md`. It explains how to install, upgrade and remove
-Xtream UI Pro on a bare Ubuntu server (VM or bare metal, systemd) with the
+Xtream UI Pro on a bare Ubuntu or Debian server (VM or bare metal, systemd) with the
 scripts in the package, and lists every option they take. Corrections are
 welcome at <https://github.com/xtreamui-pro/download>.
+
+**Supported systems.** Ubuntu 22.04, 24.04 and 26.04, and Debian 13. Every release is installed, upgraded and
+removed on Ubuntu 24.04 and 26.04 before it is published; on Debian 13 the install, the upgrade, the removal and the
+node role were checked by hand. On any other system `install.sh` prints one warning and goes on with the steps of
+the closest of the two.
 
 **What the package holds**
 
@@ -19,6 +24,7 @@ welcome at <https://github.com/xtreamui-pro/download>.
 | `recording` | ffmpeg recorder with its own web UI (port 8084, optional) |
 | `phpimport` | one-shot import of an existing PHP panel (categories, bouquets, groups, packages, users, lines) through its Admin API |
 | `install.sh`, `upgrade.sh`, `uninstall.sh`, `reset.sh` | the scripts described below |
+| `os/ubuntu.sh`, `os/debian.sh` | the package steps of each system; `install.sh` reads the one of the system it runs on, so keep the `os/` folder beside it |
 | `.env.example`, `examples/` | reference environment file and `serve` configurations (main / node) |
 | `xtreampro-node-<version>-linux-<arch>.tar.gz` | the node package; `install.sh` copies it to `/opt/xtream/packages`, where the dashboard takes it from to install nodes over SSH |
 | `deploy/monitoring/` | Prometheus / Grafana examples for the metrics endpoints |
@@ -48,7 +54,7 @@ Verify and extract:
 sha256sum -c SHA256SUMS --ignore-missing          # must print ": OK"
 mkdir -p xtream && tar -xzf xtreampro-$TAG-linux-$ARCH.tar.gz -C xtream
 cd xtream && ls
-#  api  cluster  dashboard  phpimport  recording  seed  serve  worker  install.sh  upgrade.sh  uninstall.sh  reset.sh
+#  api  cluster  dashboard  phpimport  recording  seed  serve  worker  install.sh  upgrade.sh  uninstall.sh  reset.sh  os/
 #  .env.example  examples/  deploy/  README.md  LICENSE  VERSION  xtreampro-node-<version>-linux-<arch>.tar.gz
 ```
 
@@ -189,7 +195,7 @@ A node **never receives** `XTREAM_SECRET`: it gets its own secret and private ke
 ### B2b. Install a node or a proxy from the dashboard over SSH
 
 1. The main server needs the node package in `/opt/xtream/packages` (`xtreampro-node-<version>-linux-<arch>.tar.gz`). Every release package carries the one of its own architecture and `install.sh` copies it there; for another CPU run `make package-node GOARCH=arm64` from a source checkout and copy the file over.
-2. Dashboard → Servers → **Add Server**: the IP (and **Server URL** when viewers reach the node by another name), and on the SSH tab an account that is root or has password-less `sudo` (for example `ubuntu` on a fresh Ubuntu machine). SSH passwords and keys are encrypted at rest; the worker checks the SSH access right after saving.
+2. Dashboard → Servers → **Add Server**: the IP (and **Server URL** when viewers reach the node by another name), and on the SSH tab an account that is root or has password-less `sudo` (for example `ubuntu` on a fresh Ubuntu machine, `debian` on a Debian one). SSH passwords and keys are encrypted at rest; the worker checks the SSH access right after saving.
 3. Dashboard → Servers → **Install Load Balancer**: pick the server → **Check SSH** (OS, CPU architecture, sudo, disk, clock drift, port 8080, reachability of `CLUSTER_API_URL`) → **Install**. Each step appears on the page as it runs. A main server installed by IP (plain-http API) has `CLUSTER_ALLOW_INSECURE=1` set for the worker; set it back to `0` once the API has an https name.
 4. The same page offers **Upgrade**, **Restart services**, **Enroll again** and **Uninstall**; Servers → **Jobs** lists every job with its steps, commands and output (secrets filtered).
 5. **Proxy** (Servers → Proxies → Add Proxy, pick the proxied server): installs nginx on the proxy machine with one site that forwards everything to the hidden server, checks `/healthz` through it and restarts the hidden node so it trusts the proxy's address.
@@ -426,7 +432,7 @@ The upgrade rewrites the service files, and `xtream-worker` now gives way to liv
 
 ### The signature of a release
 
-Every release carries `SHA256SUMS.sig`, a signature of its checksum file made with the publisher's build key. `install.sh` saves the matching public key in `/etc/xtream/build-pubkey`. With `--tag` or `--file`, the upgrade checks the signature against that key, with `openssl` 3.0 or later (Ubuntu 22.04, 24.04 and 26.04 have it), **before** the package is extracted, on a private copy of the package. You see "SHA256SUMS is authentic" when it verifies.
+Every release carries `SHA256SUMS.sig`, a signature of its checksum file made with the publisher's build key. `install.sh` saves the matching public key in `/etc/xtream/build-pubkey`. With `--tag` or `--file`, the upgrade checks the signature against that key, with `openssl` 3.0 or later (Ubuntu 22.04, 24.04 and 26.04 and Debian 13 have it), **before** the package is extracted, on a private copy of the package. You see "SHA256SUMS is authentic" when it verifies.
 
 | What the upgrade finds | What it does |
 | --- | --- |
