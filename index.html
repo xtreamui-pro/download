@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download Xtream UI Pro</title>
-<meta name="description" content="Download Xtream UI Pro v1.7.74 for Ubuntu 22.04 / 24.04 / 26.04 and install it on your own server: packages, checksums and the full installation guide.">
+<meta name="description" content="Download Xtream UI Pro v1.7.75 for Ubuntu 22.04 / 24.04 / 26.04 or Debian 13 and install it on your own server: packages, checksums and the full installation guide.">
 <link rel="canonical" href="https://download.xtream-ui.pro/">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -96,11 +96,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <main id="top">
   <div class="wrap hero">
-    <span class="badge">v1.7.74 · 31 December 2026</span>
+    <span class="badge">v1.7.75 · 2 January 2027</span>
     <h1>Install Xtream UI Pro on your own server</h1>
     <p>One package per CPU holds every service, the installer and the upgrade, uninstall and reset scripts. A single command sets up PostgreSQL, Redis, ffmpeg and the systemd services; with <code>--with-nginx</code> and your domains it also puts nginx in front.</p>
     <ul class="req">
-      <li>Ubuntu 22.04, 24.04 or 26.04 (VM or bare metal)</li>
+      <li>Ubuntu 22.04, 24.04 or 26.04, or Debian 13 (VM or bare metal)</li>
       <li>x86_64 or ARM64</li>
       <li>root or sudo</li>
       <li>a fresh server is best</li>
@@ -109,29 +109,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
   <section id="download">
     <div class="wrap">
-      <h2 class="sec">Download v1.7.74</h2>
+      <h2 class="sec">Download v1.7.75</h2>
       <p class="lead">Download directly on the server: uploading by hand often damages the file. <code>uname -m</code> tells you which package you need: <code>x86_64</code> → amd64, <code>aarch64</code> → arm64.</p>
       <div class="pkgs">
         <div class="pkg">
           <h3>Linux amd64</h3>
           <p class="for">Intel / AMD, uname -m: x86_64</p>
           <div class="row">
-            <a class="btn primary" href="https://github.com/xtreamui-pro/download/releases/download/v1.7.74/xtreampro-v1.7.74-linux-amd64.tar.gz" data-dl-file="xtreampro-v1.7.74-linux-amd64.tar.gz" data-dl-version="v1.7.74" data-dl-arch="amd64" data-dl-channel="stable">Download</a>
-            <small>xtreampro-v1.7.74-linux-amd64.tar.gz · 72.8 MB</small>
+            <a class="btn primary" href="https://github.com/xtreamui-pro/download/releases/download/v1.7.75/xtreampro-v1.7.75-linux-amd64.tar.gz" data-dl-file="xtreampro-v1.7.75-linux-amd64.tar.gz" data-dl-version="v1.7.75" data-dl-arch="amd64" data-dl-channel="stable">Download</a>
+            <small>xtreampro-v1.7.75-linux-amd64.tar.gz · 72.8 MB</small>
           </div>
-          <p class="sha">SHA-256 6b949a643db86b616b11f8cbe23eb7007a687ead3ed8a38478adc47eb3cfe398</p>
+          <p class="sha">SHA-256 f0d0d79984986ac116cc9f464172b124ad564bfb01c2c36484258180ea4d49a0</p>
         </div>
       </div>
       <p class="lead"><b>This release has an amd64 package only.</b> For an ARM server (<code>uname -m</code> = <code>aarch64</code>) pick an earlier release with an arm64 package from <a href="https://github.com/xtreamui-pro/download/releases">all releases</a>.</p>
 
       <h3>Quick install</h3>
-<pre><code>TAG=v1.7.74; ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
-curl -fLO https://github.com/xtreamui-pro/download/releases/download/v1.7.74/xtreampro-$TAG-linux-$ARCH.tar.gz
-curl -fLO https://github.com/xtreamui-pro/download/releases/download/v1.7.74/SHA256SUMS
+<pre><code>TAG=v1.7.75; ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
+curl -fLO https://github.com/xtreamui-pro/download/releases/download/v1.7.75/xtreampro-$TAG-linux-$ARCH.tar.gz
+curl -fLO https://github.com/xtreamui-pro/download/releases/download/v1.7.75/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing          # must print ": OK"
 mkdir -p xtream &amp;&amp; tar -xzf xtreampro-$TAG-linux-$ARCH.tar.gz -C xtream &amp;&amp; cd xtream
 sudo ./install.sh</code></pre>
-      <p class="lead">That is the simplest install, reached by IP. Domains with TLS, edge nodes, the recorder and every option are in the guide below; read <a href="#after-the-install-required">After the install (required)</a> in any case. Upgrading a running server: <code>sudo xtream-upgrade --tag v1.7.74</code> (a server installed before v1.6 runs <code>sudo ./upgrade.sh</code> once from the extracted package). Older versions: <a href="https://github.com/xtreamui-pro/download/releases">all releases</a>. For tools: <a href="latest.json">latest.json</a>.</p>
+      <p class="lead">That is the simplest install, reached by IP. Domains with TLS, edge nodes, the recorder and every option are in the guide below; read <a href="#after-the-install-required">After the install (required)</a> in any case. Upgrading a running server: <code>sudo xtream-upgrade --tag v1.7.75</code> (a server installed before v1.6 runs <code>sudo ./upgrade.sh</code> once from the extracted package). Older versions: <a href="https://github.com/xtreamui-pro/download/releases">all releases</a>. For tools: <a href="latest.json">latest.json</a>.</p>
     </div>
   </section>
 
@@ -139,7 +139,7 @@ sudo ./install.sh</code></pre>
     <div class="wrap">
       <div class="layout">
         <nav class="toc" aria-label="Guide sections">
-          <b>Xtream UI Pro — Installation guide (Ubuntu 22.04 / 24.04 / 26.04)</b>
+          <b>Xtream UI Pro — Installation guide (Ubuntu 22.04 / 24.04 / 26.04, Debian 13)</b>
           <ul>
             <li><a href="#1-get-the-package-onto-the-server">1. Get the package onto the server</a></li>
             <li><a href="#2-scenario-a--main-server-panel--api--origin-media">2. Scenario A — main server (panel &#43; API &#43; origin media)</a></li>
@@ -157,9 +157,13 @@ sudo ./install.sh</code></pre>
         <article class="guide">
           <p>This guide is published at <a href="https://download.xtream-ui.pro">https://download.xtream-ui.pro</a> and ships inside every
 release package as <code>README.md</code>. It explains how to install, upgrade and remove
-Xtream UI Pro on a bare Ubuntu server (VM or bare metal, systemd) with the
+Xtream UI Pro on a bare Ubuntu or Debian server (VM or bare metal, systemd) with the
 scripts in the package, and lists every option they take. Corrections are
 welcome at <a href="https://github.com/xtreamui-pro/download">https://github.com/xtreamui-pro/download</a>.</p>
+<p><strong>Supported systems.</strong> Ubuntu 22.04, 24.04 and 26.04, and Debian 13. Every release is installed, upgraded and
+removed on Ubuntu 24.04 and 26.04 and on Debian 13 before it is published; on Debian 13 the node role, nginx and
+fail2ban were checked by hand. On any other system <code>install.sh</code> prints one warning and goes on with the steps of
+the closest of the two.</p>
 <p><strong>What the package holds</strong></p>
 <table>
 <thead>
@@ -206,6 +210,10 @@ welcome at <a href="https://github.com/xtreamui-pro/download">https://github.com
 <td>the scripts described below</td>
 </tr>
 <tr>
+<td><code>os/ubuntu.sh</code>, <code>os/debian.sh</code></td>
+<td>the package steps of each system; <code>install.sh</code> reads the one of the system it runs on, so keep the <code>os/</code> folder beside it</td>
+</tr>
+<tr>
 <td><code>.env.example</code>, <code>examples/</code></td>
 <td>reference environment file and <code>serve</code> configurations (main / node)</td>
 </tr>
@@ -240,7 +248,7 @@ curl -fLO https://github.com/xtreamui-pro/download/releases/download/$TAG/SHA256
 <pre><code class="language-sh">sha256sum -c SHA256SUMS --ignore-missing          # must print &quot;: OK&quot;
 mkdir -p xtream &amp;&amp; tar -xzf xtreampro-$TAG-linux-$ARCH.tar.gz -C xtream
 cd xtream &amp;&amp; ls
-#  api  cluster  dashboard  phpimport  recording  seed  serve  worker  install.sh  upgrade.sh  uninstall.sh  reset.sh
+#  api  cluster  dashboard  phpimport  recording  seed  serve  worker  install.sh  upgrade.sh  uninstall.sh  reset.sh  os/
 #  .env.example  examples/  deploy/  README.md  LICENSE  VERSION  xtreampro-node-&lt;version&gt;-linux-&lt;arch&gt;.tar.gz
 </code></pre>
 <p>Extract <strong>on the server</strong>. Files copied one by one through SFTP from Windows may lose the executable bit; the scripts still install (they <code>chmod 755</code> what they need), but run them with <code>bash ./install.sh</code> if the shell refuses to start them.</p>
@@ -375,7 +383,7 @@ sudo ./install.sh --with-nginx --dashboard-domain dash.example.com --api-domain 
 <h3 id="b2b-install-a-node-or-a-proxy-from-the-dashboard-over-ssh">B2b. Install a node or a proxy from the dashboard over SSH</h3>
 <ol>
 <li>The main server needs the node package in <code>/opt/xtream/packages</code> (<code>xtreampro-node-&lt;version&gt;-linux-&lt;arch&gt;.tar.gz</code>). Every release package carries the one of its own architecture and <code>install.sh</code> copies it there; for another CPU run <code>make package-node GOARCH=arm64</code> from a source checkout and copy the file over.</li>
-<li>Dashboard → Servers → <strong>Add Server</strong>: the IP (and <strong>Server URL</strong> when viewers reach the node by another name), and on the SSH tab an account that is root or has password-less <code>sudo</code> (for example <code>ubuntu</code> on a fresh Ubuntu machine). SSH passwords and keys are encrypted at rest; the worker checks the SSH access right after saving.</li>
+<li>Dashboard → Servers → <strong>Add Server</strong>: the IP (and <strong>Server URL</strong> when viewers reach the node by another name), and on the SSH tab an account that is root or has password-less <code>sudo</code> (for example <code>ubuntu</code> on a fresh Ubuntu machine, <code>debian</code> on a Debian one). SSH passwords and keys are encrypted at rest; the worker checks the SSH access right after saving.</li>
 <li>Dashboard → Servers → <strong>Install Load Balancer</strong>: pick the server → <strong>Check SSH</strong> (OS, CPU architecture, sudo, disk, clock drift, port 8080, reachability of <code>CLUSTER_API_URL</code>) → <strong>Install</strong>. Each step appears on the page as it runs. A main server installed by IP (plain-http API) has <code>CLUSTER_ALLOW_INSECURE=1</code> set for the worker; set it back to <code>0</code> once the API has an https name.</li>
 <li>The same page offers <strong>Upgrade</strong>, <strong>Restart services</strong>, <strong>Enroll again</strong> and <strong>Uninstall</strong>; Servers → <strong>Jobs</strong> lists every job with its steps, commands and output (secrets filtered).</li>
 <li><strong>Proxy</strong> (Servers → Proxies → Add Proxy, pick the proxied server): installs nginx on the proxy machine with one site that forwards everything to the hidden server, checks <code>/healthz</code> through it and restarts the hidden node so it trusts the proxy's address.</li>
@@ -848,7 +856,7 @@ sudo ./upgrade.sh                         # from the extracted folder of the new
 </ul>
 <p><strong>Going back to v1.6</strong> (<code>sudo xtream-upgrade --rollback</code>): films and episodes ingested with v1.7 do not play there. They play again after the next upgrade to v1.7.</p>
 <h3 id="the-signature-of-a-release">The signature of a release</h3>
-<p>Every release carries <code>SHA256SUMS.sig</code>, a signature of its checksum file made with the publisher's build key. <code>install.sh</code> saves the matching public key in <code>/etc/xtream/build-pubkey</code>. With <code>--tag</code> or <code>--file</code>, the upgrade checks the signature against that key, with <code>openssl</code> 3.0 or later (Ubuntu 22.04, 24.04 and 26.04 have it), <strong>before</strong> the package is extracted, on a private copy of the package. You see &quot;SHA256SUMS is authentic&quot; when it verifies.</p>
+<p>Every release carries <code>SHA256SUMS.sig</code>, a signature of its checksum file made with the publisher's build key. <code>install.sh</code> saves the matching public key in <code>/etc/xtream/build-pubkey</code>. With <code>--tag</code> or <code>--file</code>, the upgrade checks the signature against that key, with <code>openssl</code> 3.0 or later (Ubuntu 22.04, 24.04 and 26.04 and Debian 13 have it), <strong>before</strong> the package is extracted, on a private copy of the package. You see &quot;SHA256SUMS is authentic&quot; when it verifies.</p>
 <table>
 <thead>
 <tr>
